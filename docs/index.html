@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open the box: a Claude Code setup, mistakes included</title>
-<meta name="description" content="An interactive picture of a Claude Code setup: five agents with one craft each, three guard hooks, a memory that loads whole, and four checks before anything reaches main. Click any part for the detail.">
+<meta name="description" content="An interactive picture of a Claude Code setup: six agents with one craft each, four guard hooks, a memory that loads whole, and four checks before anything reaches main. Click any part for the detail.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://re4mat-mp.github.io/claude-setup-guide/">
 <meta property="og:title" content="Open the box: a Claude Code setup, mistakes included">
@@ -84,10 +84,10 @@
     <svg class="abs" style="left:10px;top:7px" width="42" height="50" viewBox="-2 -2 42 50"><rect x="3" y="3" width="36" height="44" rx="3" fill="#15171C"/><rect width="36" height="44" rx="3" fill="#fff" stroke="#15171C" stroke-width="2.2"/><rect width="36" height="9" rx="2" fill="#E7E9ED" stroke="#15171C" stroke-width="1.8"/><path d="M6,17 h24 M6,24 h18 M6,31 h22 M6,38 h14" stroke="#15171C" stroke-width="1.4" opacity=".6"/></svg>
     <span class="n">CLAUDE.md</span> &nbsp;<b style="color:var(--ink)">loads in every session.</b><br>Rules here · facts in knowledge/ · procedures in skills/ · corrections in memory/
     <span class="plus" style="right:-9px;top:-9px">+</span></div>
-  <div class="chip" id="c-agents" data-p="agents" style="left:458px;top:236px;width:96px"><div class="big"><span id="n-agents">5</span><span class="plus" style="position:relative;display:inline-block;margin-left:7px;vertical-align:6px">+</span></div><b>agents</b>, one craft each</div>
-  <div class="chip" id="c-hooks" data-p="hooks" style="left:458px;top:330px;width:96px"><div class="big"><span id="n-hooks">3</span><span class="plus" style="position:relative;display:inline-block;margin-left:7px;vertical-align:6px">+</span></div><b>guard hooks</b>: prose explains, a hook enforces</div>
+  <div class="chip" id="c-agents" data-p="agents" style="left:458px;top:236px;width:96px"><div class="big"><span id="n-agents">6</span><span class="plus" style="position:relative;display:inline-block;margin-left:7px;vertical-align:6px">+</span></div><b>agents</b>, one craft each</div>
+  <div class="chip" id="c-hooks" data-p="hooks" style="left:458px;top:330px;width:96px"><div class="big"><span id="n-hooks">4</span><span class="plus" style="position:relative;display:inline-block;margin-left:7px;vertical-align:6px">+</span></div><b>guard hooks</b>: prose explains, a hook enforces</div>
   <div class="chip" id="c-memory" data-p="memory" style="left:44px;top:512px;width:120px"><div class="big"><span id="n-memory">35</span><span class="plus" style="position:relative;display:inline-block;margin-left:7px;vertical-align:6px">+</span></div><b>habits</b> in memory/, one per file</div>
-  <div class="chip" id="c-knowledge" data-p="knowledge" style="left:206px;top:512px;width:120px"><div class="big"><span id="n-knowledge">4</span><span class="plus" style="position:relative;display:inline-block;margin-left:7px;vertical-align:6px">+</span></div><b>notes</b> in knowledge/, INDEX.md first</div>
+  <div class="chip" id="c-knowledge" data-p="knowledge" style="left:206px;top:512px;width:120px"><div class="big"><span id="n-knowledge">5</span><span class="plus" style="position:relative;display:inline-block;margin-left:7px;vertical-align:6px">+</span></div><b>notes</b> in knowledge/, INDEX.md first</div>
   <div class="chip" id="c-skills" data-p="skills" style="left:362px;top:512px;width:120px"><div class="big"><span id="n-skills">2</span><span class="plus" style="position:relative;display:inline-block;margin-left:7px;vertical-align:6px">+</span></div><b>skills</b>, one folder each</div>
 
   <!-- right: four panels -->
@@ -119,9 +119,9 @@
   <p>An open box labelled <code>claude-setup-guide</code>: a Claude Code setup, mistakes included, the part I'd hand to a friend. In the picture, round characters are agents (models) and square robots are hooks (code). The letter on a hat is the model: O Opus, S Sonnet, H Haiku.</p>
   <ol>
     <li><b><code>CLAUDE.md</code> loads in every session.</b> Rules live there, facts in <code>knowledge/</code>, procedures in <code>skills/</code>, corrections in <code>memory/</code>.</li>
-    <li><b>5 agents, one craft each:</b> builder, breaker, organizer, navigator and skimmer.</li>
-    <li><b>3 guard hooks</b>, because prose explains and a hook enforces: <code>gh-guard.sh</code>, <code>pkill-guard.py</code>, <code>workflow-guard.py</code>.</li>
-    <li><b>35 habits</b> in <code>memory/</code>, one per file; <b>4 notes</b> in <code>knowledge/</code>, with <code>INDEX.md</code> read first; <b>2 skills</b>: <code>pr-review-loop</code> and <code>see-the-data</code>.</li>
+    <li><b>6 agents, one craft each:</b> builder, breaker, organizer, navigator, maker and skimmer.</li>
+    <li><b>4 guard hooks</b>, because prose explains and a hook enforces: <code>gh-guard.sh</code>, <code>pkill-guard.py</code>, <code>workflow-guard.py</code>, <code>model-fence.py</code>.</li>
+    <li><b>35 habits</b> in <code>memory/</code>, one per file; <b>5 notes</b> in <code>knowledge/</code>, with <code>INDEX.md</code> read first; <b>2 skills</b>: <code>pr-review-loop</code> and <code>see-the-data</code>.</li>
     <li><b>Check 1, no length cap on a review:</b> the breaker reports every finding, ordered by damage. Brevity is for the verdict line only.</li>
     <li><b>Check 2, the memory index loads whole:</b> <code>MEMORY.md</code> is 55 lines, about 5 KB, well under the budget of 200 lines and ~20 KB. A new line pays with an old one.</li>
     <li><b>Check 3, a reviewer that didn't write the code:</b> a bot reviewer and the breaker loop until both are green, then a cold review in Opus runs the tests once and, on a risky change, plants 10–20 small bugs. Then a person reads it and merges.</li>
@@ -177,23 +177,25 @@ function render(t){
   htmlPop(document.getElementById('g-claude'),Q.claude);
   const AY=246;
   let a='';
-  a+=agent(78,AY,t,{hat:'O',prop:'wrench'})+tag(80,AY+40,'builder');
-  a+=agent(166,AY,t,{hat:'O',prop:'hammer',ph:1})+tag(168,AY+40,'breaker');
-  a+=agent(254,AY,t,{hat:'S',prop:'cards',ph:2})+tag(256,AY+40,'organizer');
-  a+=agent(342,AY,t,{hat:'O',prop:'glass',ph:3})+tag(344,AY+40,'navigator');
-  for(let i=0;i<5;i++) a+=worker(398+i*11,AY+10+(i%2)*6,t+i,{hat:'H',s:0.42,pose:'read',ph:i});
-  a+=tag(422,AY+40,'skimmer',{w:66});
+  a+=agent(68,AY,t,{hat:'O',prop:'wrench'})+tag(70,AY+40,'builder',{w:58});
+  a+=agent(129,AY,t,{hat:'O',prop:'hammer',ph:1})+tag(131,AY+40,'breaker',{w:58});
+  a+=agent(197,AY,t,{hat:'S',prop:'cards',ph:2})+tag(199,AY+40,'organizer',{w:72});
+  a+=agent(272,AY,t,{hat:'O',prop:'glass',ph:3})+tag(274,AY+40,'navigator',{w:72});
+  a+=agent(336,AY,t,{hat:'S',prop:'wrench',ph:4})+tag(338,AY+40,'maker',{w:50});
+  for(let i=0;i<5;i++) a+=worker(376+i*11,AY+10+(i%2)*6,t+i,{hat:'H',s:0.42,pose:'read',ph:i});
+  a+=tag(399,AY+40,'skimmer',{w:62});
   g+=svgPop(Q.agents,250,250,a);
   const HY=356; let h='';
-  h+=bot(110,HY,t,{s:0.9})+tag(110,HY+34,'gh-guard.sh',{fill:ACC_L});
-  h+=bot(240,HY,t+0.7,{band:false,s:0.9})+tag(240,HY+34,'pkill-guard.py');
-  h+=bot(370,HY,t+1.4,{band:false,s:0.9})+tag(370,HY+34,'workflow-guard.py');
+  h+=bot(82,HY,t,{s:0.9})+tag(82,HY+34,'gh-guard',{fill:ACC_L,w:70});
+  h+=bot(170,HY,t+0.7,{band:false,s:0.9})+tag(170,HY+34,'pkill-guard',{w:88});
+  h+=bot(276,HY,t+1.4,{band:false,s:0.9})+tag(276,HY+34,'workflow-guard',{w:108});
+  h+=bot(383,HY,t+2.1,{band:false,s:0.9})+tag(383,HY+34,'model-fence',{w:88});
   g+=svgPop(Q.hooks,240,360,h);
   g+=svgPop(Q.memory,100,470,pinboard(48,428,7,35,{w:13,h:10,gap:2.5}));
-  g+=svgPop(Q.knowledge,270,470,books(244,490,4));
+  g+=svgPop(Q.knowledge,270,470,books(244,490,5));
   g+=svgPop(Q.skills,430,460,recipe(352,436,'pr-review-loop',-1,150)+recipe(356,470,'see-the-data',1,150));
   // chips: ride in with their group, then count up
-  const CH={agents:5,hooks:3,memory:35,knowledge:4,skills:2};
+  const CH={agents:6,hooks:4,memory:35,knowledge:5,skills:2};
   for(const k in CH){ const el=document.getElementById('c-'+k); const q=Q[k];
     el.style.opacity=q.o; el.style.transform=`translate(${r2(q.dx)}px,${r2(q.dy)}px) scale(${r2(q.s*100)/100})`;
     const c=prog(t,T.pops[k]+0.2,0.8);
@@ -276,28 +278,30 @@ const PANELS={
   ic:()=>mini(`<rect x="-22" y="-28" width="44" height="54" rx="4" fill="#fff" stroke="${INK}" stroke-width="3"/><rect x="-22" y="-28" width="44" height="11" rx="3" fill="${PALE}" stroke="${INK}" stroke-width="2.4"/><path d="M-14,-8 h28 M-14,0 h20 M-14,8 h26 M-14,16 h16" stroke="${INK}" stroke-width="2" opacity=".6"/>`,'-34 -38 68 76'),
   body:`<p>Keep it short: <b>rules here, facts in <code>knowledge/</code>, procedures in <code>skills/</code>, corrections in <code>memory/</code></b>. Current state only: when a rule changes, rewrite it; the history is in git.</p>
    <p><b>Discovery rule:</b> before asking for context, read <code>knowledge/INDEX.md</code> and open only the file you need. When two sources disagree: <b>memory &gt; knowledge &gt; anything older</b>, and fix the loser in the same turn.</p>`,
-  nums:['<b>80</b> lines','<b>6</b> sections: discovery · how we work · pull requests · agents · writing for people · safety'],
-  src:'CLAUDE.md:3-4, 8, 14 · sections at :6 :22 :37 :46 :61 :67 · wc -l = 80'},
- agents:{t:'agents/',name:'five agents, one craft each',kind:'Models · round · the hat letter is the model',
+  nums:['<b>94</b> lines','<b>7</b> sections: discovery · how we work · pull requests · models and tokens · agents · writing for people · safety'],
+  src:'CLAUDE.md:3-4, 8, 14 · sections at :6 :22 :37 :46 :59 :75 :81 · wc -l = 94'},
+ agents:{t:'agents/',name:'six agents, one craft each',kind:'Models · round · the hat letter is the model',
   ic:()=>mini(agent(0,-6,0,{hat:'O',prop:'hammer',s:1.4}),'-40 -46 84 96'),
   body:`<div class="gl">
    <div>${sm(agent(0,-6,0,{hat:'O',prop:'wrench',s:0.9}),'-28 -36 64 80')}<span><b>builder</b> · Opus: a change already decided, one sentence of scope. Writes it, tests it, opens the PR, stops at merge-ready.</span></div>
    <div>${sm(agent(0,-6,0,{hat:'O',prop:'hammer',s:0.9}),'-28 -36 64 80')}<span><b>breaker</b> · Opus: before, "is this real, what's the smallest version?" After, adversarial review and the cold review. Read-only.</span></div>
    <div>${sm(agent(0,-6,0,{hat:'S',prop:'cards',s:0.9}),'-28 -36 64 80')}<span><b>organizer</b> · Sonnet: files a fact, sweeps a store for stale lines, drafts tracking cards from what really happened. Draft-only.</span></div>
    <div>${sm(agent(0,-6,0,{hat:'O',prop:'glass',s:0.9}),'-28 -36 64 80')}<span><b>navigator</b> · Opus: how a system you don't own works, with citations.</span></div>
+   <div>${sm(agent(0,-6,0,{hat:'S',prop:'wrench',s:0.9}),'-28 -36 64 80')}<span><b>maker</b> · Sonnet: the second copy of something, from a finished example, with a check that says yes or no.</span></div>
    <div>${sm(worker(0,-6,0,{hat:'H',s:0.9,pose:'read'}),'-28 -36 64 80')}<span><b>skimmer</b> · Haiku: never alone. Up to 10 at once sort a big list with one yes/no question; the agent that sent them judges.</span></div>
   </div>
   <p>Agents are <b>born restricted</b> (read-only or draft-only) and earn permissions. Every dispatch ends with <b>Done = …</b>: what finished looks like.</p>`,
-  nums:[],src:'CLAUDE.md:50-58 · model: agents/builder.md:11 breaker.md:13 organizer.md:11 navigator.md:12 skimmer.md:10'},
- hooks:{t:'hooks/',name:'three guards',kind:'Code · square · they run before a tool call',
+  nums:[],src:'CLAUDE.md, Agents · model: agents/builder.md:11 breaker.md:13 organizer.md:11 navigator.md:12 skimmer.md:10'},
+ hooks:{t:'hooks/',name:'four guards',kind:'Code · square · they run before a tool call',
   ic:()=>mini(bot(0,0,0,{s:1.4}),'-40 -56 80 100'),
   def:'Rules are written twice: in prose, and as a hook where it matters. <b>Prose explains, a hook enforces.</b>',
   body:`<div class="gl" style="grid-template-columns:1fr">
    <div>${sm(bot(0,0,0,{s:0.8}),'-30 -54 60 90')}<span><b>gh-guard.sh</b> (before every shell command): no merge without a human approval, no merge through the API or an alias, no push straight to main in your org's repos, no review request through GitHub's reviewer field.</span></div>
    <div>${sm(bot(0,0,0,{s:0.8,band:false}),'-30 -54 60 90')}<span><b>pkill-guard.py</b> (before every shell command): stops one session killing other sessions' processes. It refuses <code>pkill -f</code> and <code>killall</code>, which kill by name across the machine.</span></div>
    <div>${sm(bot(0,0,0,{s:0.8,band:false}),'-30 -54 60 90')}<span><b>workflow-guard.py</b> (before any workflow): asks before every multi-agent workflow, after one burned a 5-hour usage limit in about 30 minutes.</span></div>
+   <div>${sm(bot(0,0,0,{s:0.8,band:false}),'-30 -54 60 90')}<span><b>model-fence.py</b> (before any helper): a helper with no model is stopped, and so is one moved up to Opus or Fable without a reason.</span></div>
   </div><p class="small">A hook is syntax-checked before saving: a broken hook can block every tool.</p>`,
-  nums:[],src:'README "The ideas" #3 and "5. Hooks" · hooks/pkill-guard.py:2 · hooks/workflow-guard.py:3-6 · settings.example.json · CLAUDE.md:79-80'},
+  nums:[],src:'README "The ideas" #3 and "5. Hooks" · hooks/pkill-guard.py:2 · hooks/workflow-guard.py:3-6 · hooks/model-fence.py · settings.example.json · CLAUDE.md, Safety'},
  memory:{t:'memory/',name:'habits, one per file',kind:'Prose · loads as auto-memory',
   ic:()=>mini(pinboard(-30,-26,5,20,{w:11,h:9,gap:2.5}),'-38 -34 76 68'),
   def:'<b>habit</b> = one rule per file: the rule, the incident that taught it, <b>why</b>, and <b>how to apply it</b>.',
@@ -313,9 +317,10 @@ const PANELS={
    <div><span><b>github-pr-review.md</b>: reviewing a PR, or reading what a bot reviewer said about one.</span></div>
    <div><span><b>security.md</b>: anything that touches a secret, a hook, a shared database, or a tool that can send something to other people.</span></div>
    <div><span><b>organize-your-files.md</b>: where each kind of note goes, the end-of-day close, and a prompt that audits your <code>.md</code> files.</span></div>
+   <div><span><b>where-the-tokens-go.md</b>: what two weeks of sessions really cost, and the ladder of models that came out of it.</span></div>
   </div>`,
-  nums:['<b>4</b> notes','+ <b>INDEX.md</b>, read first'],
-  src:'knowledge/INDEX.md:3, 7-10, 12-13 · README folder table, knowledge row · ls knowledge = 5 files (4 notes + INDEX.md)'},
+  nums:['<b>5</b> notes','+ <b>INDEX.md</b>, read first'],
+  src:'knowledge/INDEX.md · README folder table, knowledge row · ls knowledge = 6 files (5 notes + INDEX.md)'},
  skills:{t:'skills/',name:'two recipes',kind:'Procedures · one folder each',
   ic:()=>mini(recipe(-34,-24,'pr-review…',-3,68)+recipe(-30,-2,'see-the…',2,68),'-40 -34 80 68'),
   body:`<div class="gl" style="grid-template-columns:1fr">

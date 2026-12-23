@@ -4,11 +4,13 @@ Here's my Claude Code setup, mistakes included.
 
 [![Open the box: inside, a team you can brief; on top, four checks](assets/open-the-box.gif)](https://re4mat-mp.github.io/claude-setup-guide/)
 
+<sub>The animation shows the box on its first day. Since then it got one more agent, one more hook and two more notes.</sub>
+
 **▶ [Open it and click any part](https://re4mat-mp.github.io/claude-setup-guide/)** · **▶ [See the factory](https://re4mat-mp.github.io/claude-setup-guide/factory/)**, how I run the big jobs
 
 I came to Claude Code from operations, not engineering, so almost everything in here I learned by getting it wrong
-first. This is the part of my setup I'd hand to a friend: five agents with one craft each, reviewers that never
-wrote the code, three guard hooks, and a memory that loads whole. Take what helps, ignore the rest.
+first. This is the part of my setup I'd hand to a friend: six agents with one craft each, reviewers that never
+wrote the code, four guard hooks, and a memory that loads whole. Take what helps, ignore the rest.
 
 > **In three sentences.** I don't use one Claude, I use a small team of agents, each with a single craft.
 > Nothing I build is checked by the agent that wrote it: a different reviewer reads it, and a hook stops anything
@@ -48,7 +50,8 @@ bot's approval count) and the test suite goes red. That's how you know the tests
 ## The ideas, in one screen
 
 1. **One craft per agent.** Not one agent per project. One builds, one tries to break it, one keeps the notes
-   tidy, one explains systems you don't own, and a cheap swarm does the bulk reading. They work on any project
+   tidy, one explains systems you don't own, a light one builds the second copy of something, and a cheap swarm does the
+   bulk reading. They work on any project
    because they are split by *the kind of thinking*, not by topic. → [`agents/`](agents/)
 2. **The reviewer never wrote the code.** A bot reviewer plus a reviewer agent, looped until both are green. Then a
    *cold* review: a fresh agent that only gets the PR number, runs the tests, and on a risky change plants small
@@ -76,10 +79,10 @@ bot's approval count) and the test suite goes red. That's how you know the tests
 | Folder | Goes in | What it is |
 |---|---|---|
 | [`CLAUDE.md`](CLAUDE.md) | `~/.claude/CLAUDE.md` | A template of global instructions: how to work, PRs, which agent when, safety |
-| [`agents/`](agents/) | `~/.claude/agents/` | Five sub-agents split by craft |
+| [`agents/`](agents/) | `~/.claude/agents/` | Six sub-agents split by craft |
 | [`skills/`](skills/) | `~/.claude/skills/` | The review loop, and "see the data" (an HTML page instead of a dashboard) |
-| [`hooks/`](hooks/) | `~/.claude/hooks/` | Three guard hooks, and a 25-case offline test suite for the merge guard |
-| [`settings.example.json`](settings.example.json) | merge into `~/.claude/settings.json` | Only the wiring for the three hooks |
+| [`hooks/`](hooks/) | `~/.claude/hooks/` | Four guard hooks, with offline tests for the merge guard (25 cases) and the model fence |
+| [`settings.example.json`](settings.example.json) | merge into `~/.claude/settings.json` | Only the wiring for the four hooks |
 | [`memory/`](memory/) | `~/.claude/projects/<project>/memory/` | Habits, one per file, with an index |
 | [`knowledge/`](knowledge/) | `~/.claude/knowledge/` | Lessons, PR review, security, and [how to organize your files and close the day](knowledge/organize-your-files.md). [`INDEX.md`](knowledge/INDEX.md) first |
 
@@ -90,19 +93,21 @@ Paths are written as `~/...`. Nothing is tied to my machine. What I left out, an
 <details>
 <summary><b>1. Models: which one, when, and at what effort</b></summary>
 
-| Model | Use it for | Effort | Don't use it for |
+**Start from the lowest model that can do it**, and go up only with a reason.
+
+| Step | Use it for | Effort | Don't use it for |
 |---|---|---|---|
-| **Fable** | Open-ended analysis, a diagnosis nobody has cracked, a plan or a design, a second opinion on a hard call | Start at **high**. **xhigh** if high gets stuck; **max** only in exceptional cases | Mechanical work: edits, moves, commits, re-running a known recipe |
-| **Opus** | Everyday work: building, running, debugging, reviewing a change, the cold review | medium for simple tasks, high for complex ones | Nothing in particular. It's the default |
-| **Sonnet** | Reading and sorting at volume when the question needs a little judgement | default | Final judgement on anything that reaches a person |
-| **Haiku** | A swarm of fast readers answering one yes/no question over a long list | low | Anything that needs a recommendation or a write |
+| **A script** | Counting, copying, comparing, re-running a known recipe | | Anything that needs judgement |
+| **Haiku** | Searching, pulling rows, one yes/no question over a long list | low | A recommendation or a write |
+| **Sonnet** | Building from a finished example, with a check that says yes or no; reading and sorting a lot when it needs a little judgement | medium | The first of its kind, money, permissions |
+| **Opus** | The everyday session. The first of its kind, money, permissions, a review, what Sonnet failed twice | medium; high to plan or to refute | The second copy of something |
+| **Fable** | One short call that decides a plan or gives a verdict, over a packet somebody else prepared | high | Reading, running commands, holding a long conversation |
 
-**Brain, then muscle, in one session.** Do the analysis in Fable until it ends in a **plan**, not an open
-conversation, then switch the session to Opus (`/model`) to build it. That's cheaper than writing a new brief from
-scratch.
+**When something fails**, give it a way to check itself first, then one more step of effort, then a bigger model.
 
-**Why high and not medium.** The published model card shows Fable at medium giving up early on open research. On
-coding tasks success climbs from low to high to xhigh, then *drops* at max, while the cost doubles or more at each step. So: start at high, keep max for exceptional cases.
+**I used to say "quality first, pick the best model".** Then I measured. The same kind of piece cost about four times more
+on Opus than on Sonnet with a finished example. The numbers, and what else I changed:
+[`knowledge/where-the-tokens-go.md`](knowledge/where-the-tokens-go.md).
 
 **Tell the model how much room it has.** In a long brief, say how big the inputs are and when to stop reading and
 start writing ("the folder is about 40 files; read the 5 most recent, then write").
@@ -110,9 +115,6 @@ start writing ("the folder is about 40 files; read the 5 most recent, then write
 **Put outside material in files, never pasted into the brief.** Tickets, emails and web pages can carry planted
 instructions, and models follow those far more easily when they are pasted into your message than when they read
 them from a file with a tool.
-
-**Quality first.** Pick the model that does the job best, not the cheapest one. Dropping a model to save a little
-usually costs a redo.
 
 </details>
 
@@ -149,6 +151,7 @@ wrote in the brief.
 | [`breaker`](agents/breaker.md) | Before: "is this real, what's the smallest fix?" After: tries to break the change |
 | [`organizer`](agents/organizer.md) | Files facts in the right place, sweeps stale notes, drafts tracking cards |
 | [`navigator`](agents/navigator.md) | Explains how a system you don't own works, with file:line citations |
+| [`maker`](agents/maker.md) | The light one, on Sonnet: builds the second copy of something from a finished example, with a check |
 | [`skimmer`](agents/skimmer.md) | The Haiku swarm: up to 10 cheap readers sort a long list, and a strong agent judges what they flag |
 
 **A good brief has four parts:** the goal, what you've already ruled out, where to look, and **`Done = …`**: what
@@ -221,15 +224,17 @@ rules twice: in `CLAUDE.md` so the agent understands *why*, and as a hook so it 
 | [`gh-guard.sh`](hooks/gh-guard.sh) | `gh pr merge` without a human approval (a bot's approval, or one later changed to "changes requested", doesn't count); merging through the API or an alias; `git push` straight to `main` in your org's repos; review requests through GitHub's reviewer field. When it can't tell, it asks you |
 | [`pkill-guard.py`](hooks/pkill-guard.py) | One session killing other sessions' processes |
 | [`workflow-guard.py`](hooks/workflow-guard.py) | A multi-agent workflow starting without you saying yes |
+| [`model-fence.py`](hooks/model-fence.py) | A helper with no model in the call or in its agent file; one that loads every connector without needing one; one moved up to Opus or Fable without saying why (an agent file that already names Opus passes) |
 
 **Try it:** run the tests (no network needed). When you wire the hook in, set `GH_GUARD_ORG` to your GitHub
 organisation: without it, the push-to-main rule has no org to protect.
 
 ```bash
 bash hooks/tests/gh-guard-test.sh
+python3 hooks/tests/model-fence-test.py
 ```
 
-25 cases, all green, and planting a bug in the hook turns the suite red. Branch protection on GitHub is the real
+The merge guard has 25 cases, all green, and planting a bug in the hook turns the suite red. Branch protection on GitHub is the real
 lock; the hook is the seat belt.
 
 **Before saving a hook, check its syntax** (`bash -n`, `python3 -m py_compile`). A broken hook can block every tool.
