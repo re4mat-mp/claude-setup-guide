@@ -43,6 +43,19 @@ a **cold review** last (an agent with no brief, only the PR, that runs the suite
 Every PR body has two layers: on top, one screen a non-engineer can read (what changes in one paragraph, before/after,
 expected impact, 2–3 real cases the reader can open); below, folded, the detail for agents.
 
+## Models and tokens
+
+Claude picks the model and the effort of every session and helper, and says it in half a line. Most of the cost is
+re-reading context, not writing answers. The measurements: `knowledge/where-the-tokens-go.md`.
+
+- **Start from the lowest model that can do it:** script → Haiku searches → Sonnet builds from a finished example with a
+  check → Opus medium: the first of its kind, money, permissions, a review, what Sonnet failed twice; high only to plan or
+  refute → Fable high: one short call that decides, over a prepared packet.
+- **When something fails:** a way to check itself first, then one more step of effort, then a bigger model.
+- **One conversation per topic.** The next one starts from a handoff file. Changing the model mid-session throws the
+  prompt cache away.
+- `hooks/model-fence.py` enforces the part about helpers, because this paragraph alone was not enough.
+
 ## Agents — dispatch by craft
 
 | Agent | Dispatch when |
@@ -51,6 +64,7 @@ expected impact, 2–3 real cases the reader can open); below, folded, the detai
 | `breaker` | Before: "is this real, what's the smallest version?" After: adversarial review of a diff, cold review, attacking your own guards and prompts. Instructed read-only (it has Bash, which could still write). |
 | `organizer` | A fact needs filing, a store needs a staleness sweep, a tracking card or status update needs drafting from what really happened. Draft-only. |
 | `navigator` | You need to understand a system you don't own (a codebase, a BI query, an automation flow, an API) and want the mechanism with citations. |
+| `maker` | The second copy of something: a finished example, the exact files and a yes/no check exist. Sonnet. |
 | `skimmer` | The Haiku tier, never dispatched alone: up to 10 at once sort a big list (hundreds of pages, files, rows) with one yes/no question; the agent that sent them judges. |
 
 Agents are born restricted (read-only or draft-only) and earn permissions as they prove themselves. That

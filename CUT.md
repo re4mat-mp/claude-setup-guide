@@ -9,12 +9,12 @@ is mine and works for anyone. Here's the cut, so you know what you're looking at
 |---|---|
 | `README.md` | The guide itself: the ideas, how to try them, and the reasoning behind each one |
 | `CLAUDE.md` | A template of my global instructions, rewritten so it isn't tied to any company or tool stack |
-| `agents/` (5) | Split by craft, so they work on any project |
-| `hooks/` (3) + tests | The guards I trust most. The merge guard has a 25-case test suite that runs offline, so you can see it work before wiring anything in |
+| `agents/` (6) | Split by craft, so they work on any project |
+| `hooks/` (4) + tests | The guards I trust most. The merge guard has a 25-case test suite that runs offline, so you can see it work before wiring anything in |
 | `skills/pr-review-loop`, `skills/see-the-data` | The two procedures that don't depend on any particular system |
 | `memory/` (35 habits + index) | The most reusable part: one habit per file, each with the case that taught it |
-| `knowledge/` (lessons, PR review, security, organizing your files) | Patterns that stay true with any tool, and how to keep your own notes in order |
-| `assets/open-the-box.gif` | The animation at the top of the README: every count and name on it is in this repo |
+| `knowledge/` (lessons, PR review, security, organizing your files, where the tokens go) | Patterns that stay true with any tool, and how to keep your own notes in order |
+| `assets/open-the-box.gif` | The animation at the top of the README: every name on it is in this repo, and the counts are the ones it opened with; the page in `docs/` has the current ones |
 | `docs/` | The pages GitHub Pages serves: the interactive "Open the box" and "The factory". Each has a plain-text version for people and for AI |
 | The factory's real job | Shown as a pattern with an invented job and invented numbers. Its real code and data stay private |
 
